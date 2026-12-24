@@ -126,8 +126,40 @@ div.azi{display:grid;grid-template-columns:1fr 1fr;margin-top:8px}
 #google:disabled{opacity:.6}
 #intrare p{margin-top:12px;font-size:.9rem;color:var(--text-2)}
 #intrare a{color:var(--text);text-underline-offset:3px}
-#iesire{display:block;min-height:44px;margin:14px 0 -8px -12px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--text-2);text-decoration:underline;text-underline-offset:4px}
-#iesire:hover{background:#f1e9d8;color:var(--text)}
+#setari{margin-top:18px;border-top:1px solid #e6dcc6}
+#setari[open]{padding-bottom:4px}
+summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-bottom:-12px;font-weight:600;cursor:pointer;list-style:none}
+[open]>summary{margin-bottom:0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;margin:-4px 5px 0 0;border:solid #5d5445;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+[open]>summary::after{transform:translateY(5px) rotate(225deg)}
+#porecla>label:first-child,legend{display:block;padding:0;font-size:.95rem;color:var(--text-2)}
+.rand{display:flex;gap:8px;margin-top:6px}
+.rand input{flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid #b7a680;border-radius:8px;background:#fff;color:inherit;font:inherit}
+.rand button{height:44px;padding:0 15px;border:0;border-radius:8px;background:var(--text);color:#fbf4e4;font-weight:600}
+.rand button:hover{background:#40372a}
+#setari button:disabled{opacity:.55}
+.bifa{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;font-size:.95rem;line-height:1.3}
+#setari input[type=checkbox]{flex:none;width:20px;height:20px;margin:0;accent-color:var(--text)}
+#raspuns{font-size:.9rem;color:var(--text-2)}
+#raspuns.rau{color:#8f1a34}
+#filiera{display:grid;grid-template-columns:1fr 1fr;min-width:0;margin:18px 0 0;padding:0;border:0}
+legend{margin-bottom:6px}
+#filiera label{display:grid;place-items:center;position:relative;min-height:44px;border:1px solid #b7a680;font-weight:600;cursor:pointer}
+#filiera label:first-of-type{border-radius:8px 0 0 8px;border-right:0}
+#filiera label:last-of-type{border-radius:0 8px 8px 0}
+#filiera input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#filiera label:has(:checked){background:var(--text);color:#fbf4e4;border-color:var(--text)}
+#filiera label:has(:focus-visible){outline:2px solid var(--text);outline-offset:3px}
+#adresa{margin-top:18px;font-size:.9rem;color:var(--text-2);overflow-wrap:anywhere}
+.iesiri{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;margin:4px -12px -8px}
+.iesiri button{min-height:44px;padding:0 12px;border:0;border-radius:8px;background:none;text-decoration:underline;text-underline-offset:4px}
+.iesiri button:hover{background:#f1e9d8}
+#sterge{color:#8f1a34}
+#sigur{margin-top:14px;padding:16px;border-radius:10px;background:#f9e4e4}
+#sigur .iesiri{margin:12px 0 0}
+#sigur #da-sterge{background:#8f1a34;color:#fff;font-weight:600;text-decoration:none}
+#sigur #renunta:hover{background:#f1d3d3}
 /* Semnul de carte: o panglică prinsă între pagini, cu cât ai făcut. */
 .semn{position:absolute;right:max(9%,14px);bottom:-86px;width:66px;height:130px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:17px;color:#fff;text-align:center;font-size:12.5px;line-height:1.2;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 11px),0 100%);background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.13) 22%,transparent 45%,rgba(255,255,255,.1) 72%,rgba(0,0,0,.25)),linear-gradient(rgba(0,0,0,.45) 38%,transparent 56%),var(--s);animation:semn .7s .25s cubic-bezier(.2,.8,.3,1) backwards}
 .a .semn{--s:#b93c0a}.c .semn{--s:#2a4cb0}
