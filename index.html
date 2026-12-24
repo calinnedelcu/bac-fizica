@@ -4,138 +4,81 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BAC Fizică: mecanică și curent continuu</title>
-<meta name="description" content="Pregătire pentru proba de fizică de la BAC: aria A (Mecanică) și aria C (Curent continuu), cu lecții, grile, probleme pe barem și simulări.">
-<meta name="theme-color" content="#f5f4f0">
+<meta name="description" content="Pregătire pentru proba de fizică de la BAC: aria A (Mecanica) și aria C (Curentul continuu).">
+<meta name="theme-color" content="#efe8da">
 <link rel="canonical" href="https://calinnedelcu.github.io/bac-fizica/">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon.svg?v=6" type="image/svg+xml">
 <link rel="preload" href="fonturi/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stil.css">
-<script src="portal.js" defer></script>
+<link rel="stylesheet" href="stil.css?v=6">
+<script src="portal.js?v=6" defer></script>
 </head>
 <body>
-<a class="sari" href="#arii">Sari la cele două arii</a>
-<header class="sus">
-  <div class="lat">
-    <a class="marca" href="./"><img src="icon.svg" width="30" height="30" alt="">BAC Fizică</a>
-    <nav aria-label="Cele două site-uri"><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/">Aria A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/">Aria C</a></nav>
-  </div>
-</header>
+<svg width="0" height="0" class="ascuns" aria-hidden="true"><defs>
+<radialGradient id="alama" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#fff2cc"/><stop offset=".25" stop-color="#f0c878"/><stop offset=".6" stop-color="#b87a2c"/><stop offset="1" stop-color="#4f2a09"/></radialGradient>
+<linearGradient id="umbraBila" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#2a0f02" stop-opacity="0"/><stop offset=".8" stop-color="#2a0f02" stop-opacity=".4"/><stop offset="1" stop-color="#2a0f02" stop-opacity=".1"/></linearGradient>
+<linearGradient id="alamaH"><stop offset="0" stop-color="#6b3f10"/><stop offset=".25" stop-color="#f7dc9c"/><stop offset=".45" stop-color="#d59c48"/><stop offset=".8" stop-color="#8a5519"/><stop offset="1" stop-color="#4d2b0a"/></linearGradient>
+<linearGradient id="pila"><stop offset="0" stop-color="#080d22"/><stop offset=".3" stop-color="#3b55b0"/><stop offset=".55" stop-color="#1a2a6b"/><stop offset="1" stop-color="#060a1c"/></linearGradient>
+<linearGradient id="lemn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6d2c0f"/><stop offset=".5" stop-color="#a4532a"/><stop offset="1" stop-color="#5d230b"/></linearGradient>
+<linearGradient id="lemnC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#14225a"/><stop offset=".5" stop-color="#3a4f9c"/><stop offset="1" stop-color="#111c4c"/></linearGradient>
+<radialGradient id="fundA" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#8f3c17"/><stop offset=".55" stop-color="#4b1908"/><stop offset="1" stop-color="#220a03"/></radialGradient>
+<radialGradient id="fundC" cx=".5" cy=".38" r=".8"><stop offset="0" stop-color="#22387f"/><stop offset=".55" stop-color="#101c4b"/><stop offset="1" stop-color="#060b22"/></radialGradient>
+<radialGradient id="aura"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".85"/><stop offset=".3" stop-color="#ffc65c" stop-opacity=".38"/><stop offset="1" stop-color="#ffb63d" stop-opacity="0"/></radialGradient>
+<radialGradient id="sticla" cx=".5" cy=".46" r=".6"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".75"/><stop offset=".55" stop-color="#ffd27a" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></radialGradient>
+<linearGradient id="foita" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e6b8"/><stop offset=".3" stop-color="#d9b06a"/><stop offset=".5" stop-color="#fbeecb"/><stop offset=".75" stop-color="#cf9f55"/><stop offset="1" stop-color="#f3dca6"/></linearGradient>
+<filter id="blur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="blur3" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs></svg>
+<header><p class="marca"><img src="icon.svg?v=6" width="38" height="38" alt="">BAC Fizică</p></header>
 <main>
-  <div class="cap lat">
-    <h1>Fizica de la BAC, două arii la un loc</h1>
-    <p class="moale">La examen rezolvi două arii din patru. Aici le înveți pe A, Mecanica, și C, Curentul continuu. <span id="zile"></span></p>
-    <form class="cauta" id="cauta" role="search">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.7-4.7"/></svg>
-      <input id="q" type="search" autocomplete="off" aria-label="Caută în ambele arii" placeholder="Caută în ambele arii: randament, grafic…">
-    </form>
-    <p id="anunt" class="sari" aria-live="polite"></p>
-    <div id="rezultate" hidden>
-      <section class="card a"><h3>Aria A</h3><div id="rez-a"></div></section>
-      <section class="card c"><h3>Aria C</h3><div id="rez-c"></div></section>
-    </div>
+  <div class="salut">
+    <h1>Ce înveți azi?</h1>
+    <p id="zile"></p>
   </div>
-
-  <div class="lat doua" id="arii">
-    <article class="card arie a">
-      <header><div><h2>Aria A: Mecanica</h2><p class="moale">Mișcare, forțe, plan înclinat, energie și impuls.</p></div><svg class="desen" viewBox="0 0 150 96" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 86H142L142 30Z" fill="var(--k-soft)"/><path d="M64 62.6 91.7 51 82 27.9 54.3 39.5Z" fill="#fff"/><g stroke="var(--k)" stroke-width="2.6"><path d="M73 45.2V80M68.6 74.4 73 80 77.4 74.4M73 45.2 60 14.2M58 21 60 14.2 66.2 17.6"/></g></svg></header>
-      <div class="fapt"><a class="btn plin" id="continua-a" href="https://calinnedelcu.github.io/bac-mecanica/invata/">Învață</a><a class="btn" href="https://calinnedelcu.github.io/bac-mecanica/exerseaza/">Exersează</a></div>
-      <p class="mic" id="ramas-a"></p>
-      <ol>
-            <li><a href="https://calinnedelcu.github.io/bac-mecanica/invata/miscarea/"><b>1</b>Mișcarea</a></li>
-            <li><a href="https://calinnedelcu.github.io/bac-mecanica/invata/principiile-si-fortele/"><b>2</b>Principii și forțe</a></li>
-            <li><a href="https://calinnedelcu.github.io/bac-mecanica/invata/frecarea-si-planul-inclinat/"><b>3</b>Frecare și plan</a></li>
-            <li><a href="https://calinnedelcu.github.io/bac-mecanica/invata/lucrul-mecanic-si-puterea/"><b>4</b>Lucru și putere</a></li>
-            <li><a href="https://calinnedelcu.github.io/bac-mecanica/invata/energia-mecanica/"><b>5</b>Energia</a></li>
-            <li><a href="https://calinnedelcu.github.io/bac-mecanica/invata/impulsul/"><b>6</b>Impulsul</a></li>
-      </ol>
-    </article>
-    <article class="card arie c">
-      <header><div><h2>Aria C: Curentul continuu</h2><p class="moale">Circuite, legea lui Ohm, Kirchhoff și putere.</p></div><svg class="desen" viewBox="0 0 150 96" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 42V18H54M96 18H130V37M130 59V82H20V54"/><path d="M54 10H96V26H54Z" fill="var(--k-soft)"/><path d="M8 42H32" /><path d="M14 54H26" stroke-width="4"/><circle cx="130" cy="48" r="11" fill="#fff" stroke="var(--k)" stroke-width="2.6"/><path d="M126 53 130 42 134 53M127.5 49.6H132.5" stroke="var(--k)"/></svg></header>
-      <div class="fapt"><a class="btn plin" href="https://bac-curent-continuu.vercel.app/invata">Învață</a><a class="btn" href="https://bac-curent-continuu.vercel.app/exerseaza">Exersează</a></div>
-      <ol>
-            <li><a href="https://bac-curent-continuu.vercel.app/invata/curentul-electric"><b>1</b>Curentul electric</a></li>
-            <li><a href="https://bac-curent-continuu.vercel.app/invata/legea-lui-ohm"><b>2</b>Legea lui Ohm</a></li>
-            <li><a href="https://bac-curent-continuu.vercel.app/invata/legile-lui-kirchhoff"><b>3</b>Legile lui Kirchhoff</a></li>
-            <li><a href="https://bac-curent-continuu.vercel.app/invata/gruparea-rezistoarelor-si-generatoarelor"><b>4</b>Grupări</a></li>
-            <li><a href="https://bac-curent-continuu.vercel.app/invata/aparate-si-scheme-speciale"><b>5</b>Aparate de măsură</a></li>
-            <li><a href="https://bac-curent-continuu.vercel.app/invata/energia-si-puterea"><b>6</b>Energie și putere</a></li>
-      </ol>
-    </article>
+  <div class="raft">
+    <a class="carte a" href="https://calinnedelcu.github.io/bac-mecanica/" aria-label="Aria A: Mecanica">
+      <span class="spate"></span>
+      <span class="pagini"><span class="cuprins"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></span></span>
+      <span class="coperta">
+        <svg class="rama" viewBox="0 0 400 540" fill="none" stroke="url(#foita)" aria-hidden="true"><path d="M52 24H362a14 14 0 0 0 14 14V502a14 14 0 0 0-14 14H52a14 14 0 0 0-14-14V38A14 14 0 0 0 52 24Z" stroke-width="2.200"/><path d="M60 32H354a14 14 0 0 0 14 14V494a14 14 0 0 0-14 14H60a14 14 0 0 0-14-14V46A14 14 0 0 0 60 32Z" stroke-width=".9"/></svg>
+        <span class="aria">Aria A</span>
+        <strong>Mecanica</strong>
+        <span class="fereastra"><svg class="scena" viewBox="0 0 300 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="300" height="260" fill="url(#fundA)"/>
+<ellipse cx="150" cy="222" rx="150" ry="26" fill="#000" opacity=".35" filter="url(#blur)"/>
+<path d="M44 205H268L280 219V227H30V219Z" fill="#2a0d04"/><path d="M44 205H268L280 219H30Z" fill="url(#lemn)"/><path d="M30 219H280" stroke="#e9a56c" stroke-width=".8" opacity=".6"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M57 207V34q0-5 5-5H250q5 0 5 5V207" stroke="#8a5a22" stroke-width="5"/><path d="M56 207V34q0-6 6-6H250" stroke="#e6bf78" stroke-width="1.200"/></g>
+<ellipse class="umbra st" cx="84" cy="213" rx="15" ry="3.600" fill="#140501" opacity=".5"/><ellipse class="umbra " cx="118" cy="213" rx="15" ry="3.600" fill="#140501" opacity=".5"/><ellipse class="umbra " cx="152" cy="213" rx="15" ry="3.600" fill="#140501" opacity=".5"/><ellipse class="umbra " cx="186" cy="213" rx="15" ry="3.600" fill="#140501" opacity=".5"/><ellipse class="umbra dr" cx="220" cy="213" rx="15" ry="3.600" fill="#140501" opacity=".5"/>
+<g class="bila st" style="transform-origin:82px 36px"><path d="M77 43 82 152 89 30" stroke="#f3d9a0" stroke-width=".9" opacity=".75" fill="none"/><circle cx="82" cy="168" r="17" fill="url(#alama)"/><circle cx="82" cy="168" r="17" fill="url(#umbraBila)"/><ellipse cx="76.5" cy="160" rx="5" ry="3.400" fill="#fffaf0" opacity=".9" transform="rotate(-32 76.5 160)"/><path d="M71 178.500a15.400 15.400 0 0 0 22 0" stroke="#ffdf9e" stroke-width="1.300" fill="none" opacity=".45"/></g><g class="bila " style="transform-origin:116px 36px"><path d="M111 43 116 152 123 30" stroke="#f3d9a0" stroke-width=".9" opacity=".75" fill="none"/><circle cx="116" cy="168" r="17" fill="url(#alama)"/><circle cx="116" cy="168" r="17" fill="url(#umbraBila)"/><ellipse cx="110.5" cy="160" rx="5" ry="3.400" fill="#fffaf0" opacity=".9" transform="rotate(-32 110.5 160)"/><path d="M105 178.500a15.400 15.400 0 0 0 22 0" stroke="#ffdf9e" stroke-width="1.300" fill="none" opacity=".45"/></g><g class="bila " style="transform-origin:150px 36px"><path d="M145 43 150 152 157 30" stroke="#f3d9a0" stroke-width=".9" opacity=".75" fill="none"/><circle cx="150" cy="168" r="17" fill="url(#alama)"/><circle cx="150" cy="168" r="17" fill="url(#umbraBila)"/><ellipse cx="144.5" cy="160" rx="5" ry="3.400" fill="#fffaf0" opacity=".9" transform="rotate(-32 144.5 160)"/><path d="M139 178.500a15.400 15.400 0 0 0 22 0" stroke="#ffdf9e" stroke-width="1.300" fill="none" opacity=".45"/></g><g class="bila " style="transform-origin:184px 36px"><path d="M179 43 184 152 191 30" stroke="#f3d9a0" stroke-width=".9" opacity=".75" fill="none"/><circle cx="184" cy="168" r="17" fill="url(#alama)"/><circle cx="184" cy="168" r="17" fill="url(#umbraBila)"/><ellipse cx="178.5" cy="160" rx="5" ry="3.400" fill="#fffaf0" opacity=".9" transform="rotate(-32 178.5 160)"/><path d="M173 178.500a15.400 15.400 0 0 0 22 0" stroke="#ffdf9e" stroke-width="1.300" fill="none" opacity=".45"/></g><g class="bila dr" style="transform-origin:218px 36px"><path d="M213 43 218 152 225 30" stroke="#f3d9a0" stroke-width=".9" opacity=".75" fill="none"/><circle cx="218" cy="168" r="17" fill="url(#alama)"/><circle cx="218" cy="168" r="17" fill="url(#umbraBila)"/><ellipse cx="212.5" cy="160" rx="5" ry="3.400" fill="#fffaf0" opacity=".9" transform="rotate(-32 212.5 160)"/><path d="M207 178.500a15.400 15.400 0 0 0 22 0" stroke="#ffdf9e" stroke-width="1.300" fill="none" opacity=".45"/></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M44 217V47q0-6 6-6H250q6 0 6 6V217" transform="translate(-2 0)" stroke="#b07a34" stroke-width="6.500"/><path d="M40.500 216V47q0-7.500 7.500-7.500H250" stroke="#ffe9b8" stroke-width="1.500"/></g>
+</svg></span>
+        <span class="intra">Deschide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </span>
+    </a>
+    <a class="carte c" href="https://bac-curent-continuu.vercel.app/" aria-label="Aria C: Curentul continuu">
+      <span class="spate"></span>
+      <span class="pagini"><span class="cuprins"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></span></span>
+      <span class="coperta">
+        <svg class="rama" viewBox="0 0 400 540" fill="none" stroke="url(#foita)" aria-hidden="true"><path d="M52 24H362a14 14 0 0 0 14 14V502a14 14 0 0 0-14 14H52a14 14 0 0 0-14-14V38A14 14 0 0 0 52 24Z" stroke-width="2.200"/><path d="M60 32H354a14 14 0 0 0 14 14V494a14 14 0 0 0-14 14H60a14 14 0 0 0-14-14V46A14 14 0 0 0 60 32Z" stroke-width=".9"/></svg>
+        <span class="aria">Aria C</span>
+        <strong>Curentul continuu</strong>
+        <span class="fereastra"><svg class="scena" viewBox="0 0 300 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="300" height="260" fill="url(#fundC)"/>
+<circle class="aura" cx="150" cy="96" r="150" fill="url(#aura)"/>
+<ellipse cx="150" cy="222" rx="150" ry="26" fill="#000" opacity=".4" filter="url(#blur)"/>
+<path d="M32 205H268L280 219V227H20V219Z" fill="#070d26"/><path d="M32 205H268L280 219H20Z" fill="url(#lemnC)"/><ellipse class="aura" cx="150" cy="212" rx="88" ry="7" fill="#ffd27a" opacity=".45" filter="url(#blur)"/><path d="M20 219H280" stroke="#9db4ff" stroke-width=".8" opacity=".5"/>
+<g fill="none" stroke-linecap="round"><path d="M62 131C62 96 104 128 100 172S112 208 128 206" stroke="#5a3208" stroke-width="4.600"/><path d="M62 131C62 96 104 128 100 172S112 208 128 206" stroke="#e0a350" stroke-width="2.400"/><path d="M62 212C90 222 196 226 214 210S190 198 172 206" stroke="#5a3208" stroke-width="4.600"/><path d="M62 212C90 222 196 226 214 210S190 198 172 206" stroke="#e0a350" stroke-width="2.400"/></g>
+<rect x="55" y="130" width="14" height="9" rx="2" fill="url(#alamaH)"/><rect x="40" y="138" width="44" height="74" rx="6" fill="url(#pila)"/><path d="M40 156H84" stroke="#f3d9a0" stroke-width="1.200"/><rect x="40" y="138" width="44" height="18" rx="6" fill="url(#alamaH)"/><path d="M62 164v10M57 169h10M57 200h10" stroke="#f3d9a0" stroke-width="2" stroke-linecap="round"/>
+<path d="M118 210q0-9 9-10h46q9 1 9 10l3 5H115Z" fill="url(#alamaH)"/><path d="M130 188h40l4 13h-48Z" fill="#1a1207"/><path d="M130 188h40l4 13h-48Z" fill="url(#alamaH)" opacity=".4"/>
+<path d="M132 163q18 6 36 0v5.500q-18 6-36 0Z" fill="url(#alamaH)"/><path d="M132 168.5q18 6 36 0" stroke="#4a2c0c" stroke-width="1.200" fill="none"/><path d="M132 169.5q18 6 36 0v5.500q-18 6-36 0Z" fill="url(#alamaH)"/><path d="M132 175.0q18 6 36 0" stroke="#4a2c0c" stroke-width="1.200" fill="none"/><path d="M132 176q18 6 36 0v5.500q-18 6-36 0Z" fill="url(#alamaH)"/><path d="M132 181.5q18 6 36 0" stroke="#4a2c0c" stroke-width="1.200" fill="none"/><path d="M132 182.5q18 6 36 0v5.500q-18 6-36 0Z" fill="url(#alamaH)"/><path d="M132 188.0q18 6 36 0" stroke="#4a2c0c" stroke-width="1.200" fill="none"/>
+<path d="M150 26c38 0 66 28 66 64 0 24-13 38-24 50-8 9-12 15-13 24H121c-1-9-5-15-13-24-11-12-24-26-24-50 0-36 28-64 66-64Z" fill="url(#sticla)" stroke="#fff3d0" stroke-opacity=".55" stroke-width="1.200"/>
+<path d="M143 164 141 134 133 98M157 164 159 134 167 98M146 164v-22h8v22" stroke="#f3d9a0" stroke-width="1.300" fill="none" opacity=".8"/>
+<path class="filament" d="M133 98q2.1 -9 4.25 0q2.1 9 4.25 0q2.1 -9 4.25 0q2.1 9 4.25 0q2.1 -9 4.25 0q2.1 9 4.25 0q2.1 -9 4.25 0q2.1 9 4.25 0" fill="none" stroke="#ffb63d" stroke-width="7" stroke-linecap="round" filter="url(#blur3)"/><path d="M133 98q2.1 -9 4.25 0q2.1 9 4.25 0q2.1 -9 4.25 0q2.1 9 4.25 0q2.1 -9 4.25 0q2.1 9 4.25 0q2.1 -9 4.25 0q2.1 9 4.25 0" fill="none" stroke="#fffbe8" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M102 62c8-14 20-22 34-25" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/><path d="M96 80c0-3 .500-5 1.500-8" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".5"/><path d="M203 108c-3 9-9 17-15 24" stroke="#fff" stroke-width="2.500" stroke-linecap="round" fill="none" opacity=".35"/>
+</svg></span>
+        <span class="intra">Deschide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </span>
+    </a>
   </div>
-
-  <section class="lat" aria-labelledby="ce">
-    <h2 id="ce">Ce vrei să faci?</h2>
-    <p class="moale">Apasă <b>A</b> pentru mecanică sau <b>C</b> pentru curent continuu.</p>
-    <div class="trei">
-        <div class="card">
-          <h3>Învață</h3>
-          <div class="rand"><span>Harta materiei</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/invata/" aria-label="Harta materiei, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/invata" aria-label="Harta materiei, aria C">C</a></div>
-          <div class="rand"><span>Fișa de formule</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/formule/" aria-label="Fișa de formule, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/formule" aria-label="Fișa de formule, aria C">C</a></div>
-          <div class="rand"><span>Graficele de la BAC</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/grafice/" aria-label="Graficele de la BAC, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/invata/grafice" aria-label="Graficele de la BAC, aria C">C</a></div>
-          <div class="rand"><span>Capcanele</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/capcane/" aria-label="Capcanele, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/capcane" aria-label="Capcanele, aria C">C</a></div>
-          <div class="rand"><span>Cum rezolvi o problemă</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/metode/" aria-label="Cum rezolvi o problemă, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/metode" aria-label="Cum rezolvi o problemă, aria C">C</a></div>
-        </div>
-        <div class="card">
-          <h3>Exersează</h3>
-          <div class="rand"><span>Subiectul I: cinci grile</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/exerseaza/subiectul-1/" aria-label="Subiectul I: cinci grile, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/exerseaza/subiectul-1" aria-label="Subiectul I: cinci grile, aria C">C</a></div>
-          <div class="rand"><span>Probleme pe barem</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/exerseaza/probleme/" aria-label="Probleme pe barem, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/exerseaza/probleme" aria-label="Probleme pe barem, aria C">C</a></div>
-          <div class="rand"><span>Cerința d)</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/exerseaza/antrenor-d/" aria-label="Cerința d), aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/exerseaza/antrenor-d" aria-label="Cerința d), aria C">C</a></div>
-          <div class="rand"><span>Provocarea zilei</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/provocare/" aria-label="Provocarea zilei, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/provocare" aria-label="Provocarea zilei, aria C">C</a></div>
-          <div class="rand"><span>Sprinturi pe timp</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/sprint/" aria-label="Sprinturi pe timp, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/sprint" aria-label="Sprinturi pe timp, aria C">C</a></div>
-        </div>
-        <div class="card">
-          <h3>Pentru examen</h3>
-          <div class="rand"><span>Simulare</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/simulare/" aria-label="Simulare, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/simulare" aria-label="Simulare, aria C">C</a></div>
-          <div class="rand"><span>Lucrări oficiale</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/arhiva/" aria-label="Lucrări oficiale, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/arhiva" aria-label="Lucrări oficiale, aria C">C</a></div>
-          <div class="rand"><span>BAC în cifre</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/bac-in-cifre/" aria-label="BAC în cifre, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/bac-in-cifre" aria-label="BAC în cifre, aria C">C</a></div>
-          <div class="rand"><span>Planul de pregătire</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/plan/" aria-label="Planul de pregătire, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/plan" aria-label="Planul de pregătire, aria C">C</a></div>
-          <div class="rand"><span>Progresul tău</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/progres/" aria-label="Progresul tău, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/progres" aria-label="Progresul tău, aria C">C</a></div>
-        </div>
-    </div>
-  </section>
-
-  <section class="lat" aria-labelledby="lucrare">
-    <div class="card nota">
-      <div>
-        <h2 id="lucrare">Ce notă ți-ar ieși?</h2>
-        <p class="moale" style="margin-top:8px">Aria A și aria C fac împreună o lucrare întreagă: câte 45 de puncte fiecare, plus 10 din oficiu. Fă câte o <a href="https://calinnedelcu.github.io/bac-mecanica/simulare/">simulare la A</a> și <a href="https://bac-curent-continuu.vercel.app/simulare">una la C</a>, apoi scrie punctele.</p>
-        <div class="campuri">
-          <label class="a">Puncte la aria A<input id="pa" type="number" inputmode="numeric" min="0" max="45" step="1" aria-describedby="calcul"></label>
-          <label class="c">Puncte la aria C<input id="pc" type="number" inputmode="numeric" min="0" max="45" step="1" aria-describedby="calcul"></label>
-        </div>
-        <p class="mic" id="din-sim" style="margin-top:10px"></p>
-      </div>
-      <div class="rezultat">
-        <span class="moale">Nota la fizică</span>
-        <strong id="nota" aria-live="polite">–</strong>
-        <div class="bara" aria-hidden="true"><i style="width:10%;background:var(--text)"></i><i id="ba" style="background:var(--a)"></i><i id="bc" style="background:var(--c)"></i></div>
-        <p class="mic" id="calcul"></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="lat" aria-labelledby="comun">
-    <h2 id="comun">Ce înveți o dată și folosești la amândouă</h2>
-    <p class="moale">Aceleași idei, cu alte litere.</p>
-    <div class="card leg-card">
-    <table class="leg" style="margin:0">
-      <thead><tr><th scope="col" style="color:var(--text)">Ideea</th><th scope="col" class="a">Aria A</th><th scope="col" class="c">Aria C</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Puterea: energia pe unitatea de timp</th><td class="a" data-arie="Aria A"><i>P = L/Δt</i>, iar la viteză constantă <i>P = F·v</i>, cu forța pe direcția mișcării</td><td class="c" data-arie="Aria C"><i>P = W/Δt = U·I</i></td></tr>
-        <tr><th scope="row">Randamentul: util supra consumat</th><td class="a" data-arie="Aria A">lucrul mecanic util supra cel consumat, de exemplu la ridicarea pe un plan înclinat</td><td class="c" data-arie="Aria C">puterea din circuitul exterior supra puterea sursei: <i>η = R/(R + r)</i></td></tr>
-        <tr><th scope="row">Panta graficului</th><td class="a" data-arie="Aria A">pe graficul <i>v(t)</i>, panta este accelerația</td><td class="c" data-arie="Aria C">pe graficul <i>U(I)</i> al sursei, panta este <i>−r</i></td></tr>
-        <tr><th scope="row">Aria de sub grafic</th><td class="a" data-arie="Aria A">sub <i>v(t)</i>, cu viteza pozitivă, este distanța parcursă</td><td class="c" data-arie="Aria C">sub <i>I(t)</i> este sarcina electrică <i>q</i></td></tr>
-        <tr><th scope="row">Joule-ul</th><td class="a" data-arie="Aria A">1 J = 1 N·m</td><td class="c" data-arie="Aria C">1 J = 1 V·A·s</td></tr>
-      </tbody>
-    </table>
-    </div>
-  </section>
 </main>
-<footer class="jos">
-  <div class="lat mic">
-    <nav aria-label="Despre"><a href="https://calinnedelcu.github.io/bac-mecanica/despre-examen/">Despre examen</a><a href="https://calinnedelcu.github.io/bac-mecanica/confidentialitate/">Confidențialitate, aria A</a><a href="https://bac-curent-continuu.vercel.app/confidentialitate">Confidențialitate, aria C</a><a href="https://www.edupedu.ro/oficial-calendar-bacalaureat-2027-examenul-incepe-12-aprilie-cu-proba-de-limba-romana-oral-probele-scrise-au-loc-intre-14-si-18-iunie-reguli-noi-la-corectarea-lucrarilor/">Calendarul BAC 2027</a></nav>
-    <p>Proiect personal, gratuit, fără legătură cu Ministerul Educației. Portalul nu salvează nimic despre tine: doar citește, în browserul tău, unde ai rămas la aria A. Când cauți, ia lista de pagini de pe cele două site-uri; ce scrii în căutare rămâne la tine.</p>
-  </div>
-</footer>
 </body>
 </html>
