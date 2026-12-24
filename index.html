@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAC Fizică: mecanică și curent continuu</title>
+<meta name="description" content="Pregătire pentru proba de fizică de la BAC: aria A (Mecanică) și aria C (Curent continuu), cu lecții, grile, probleme pe barem și simulări.">
+<meta name="theme-color" content="#f5f4f0">
+<link rel="canonical" href="https://calinnedelcu.github.io/bac-fizica/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonturi/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+<script src="portal.js" defer></script>
+</head>
+<body>
+<a class="sari" href="#arii">Sari la cele două arii</a>
+<header class="sus">
+  <div class="lat">
+    <a class="marca" href="./"><img src="icon.svg" width="30" height="30" alt="">BAC Fizică</a>
+    <nav aria-label="Cele două site-uri"><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/">Aria A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/">Aria C</a></nav>
+  </div>
+</header>
+<main>
+  <div class="cap lat">
+    <h1>Fizica de la BAC, două arii la un loc</h1>
+    <p class="moale">La examen rezolvi două arii din patru. Aici le înveți pe A, Mecanica, și C, Curentul continuu. <span id="zile"></span></p>
+    <form class="cauta" id="cauta" role="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.7-4.7"/></svg>
+      <input id="q" type="search" autocomplete="off" aria-label="Caută în ambele arii" placeholder="Caută în ambele arii: randament, grafic…">
+    </form>
+    <p id="anunt" class="sari" aria-live="polite"></p>
+    <div id="rezultate" hidden>
+      <section class="card a"><h3>Aria A</h3><div id="rez-a"></div></section>
+      <section class="card c"><h3>Aria C</h3><div id="rez-c"></div></section>
+    </div>
+  </div>
+
+  <div class="lat doua" id="arii">
+    <article class="card arie a">
+      <header><div><h2>Aria A: Mecanica</h2><p class="moale">Mișcare, forțe, plan înclinat, energie și impuls.</p></div><svg class="desen" viewBox="0 0 150 96" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 86H142L142 30Z" fill="var(--k-soft)"/><path d="M64 62.6 91.7 51 82 27.9 54.3 39.5Z" fill="#fff"/><g stroke="var(--k)" stroke-width="2.6"><path d="M73 45.2V80M68.6 74.4 73 80 77.4 74.4M73 45.2 60 14.2M58 21 60 14.2 66.2 17.6"/></g></svg></header>
+      <div class="fapt"><a class="btn plin" id="continua-a" href="https://calinnedelcu.github.io/bac-mecanica/invata/">Învață</a><a class="btn" href="https://calinnedelcu.github.io/bac-mecanica/exerseaza/">Exersează</a></div>
+      <p class="mic" id="ramas-a"></p>
+      <ol>
+            <li><a href="https://calinnedelcu.github.io/bac-mecanica/invata/miscarea/"><b>1</b>Mișcarea</a></li>
+            <li><a href="https://calinnedelcu.github.io/bac-mecanica/invata/principiile-si-fortele/"><b>2</b>Principii și forțe</a></li>
+            <li><a href="https://calinnedelcu.github.io/bac-mecanica/invata/frecarea-si-planul-inclinat/"><b>3</b>Frecare și plan</a></li>
+            <li><a href="https://calinnedelcu.github.io/bac-mecanica/invata/lucrul-mecanic-si-puterea/"><b>4</b>Lucru și putere</a></li>
+            <li><a href="https://calinnedelcu.github.io/bac-mecanica/invata/energia-mecanica/"><b>5</b>Energia</a></li>
+            <li><a href="https://calinnedelcu.github.io/bac-mecanica/invata/impulsul/"><b>6</b>Impulsul</a></li>
+      </ol>
+    </article>
+    <article class="card arie c">
+      <header><div><h2>Aria C: Curentul continuu</h2><p class="moale">Circuite, legea lui Ohm, Kirchhoff și putere.</p></div><svg class="desen" viewBox="0 0 150 96" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 42V18H54M96 18H130V37M130 59V82H20V54"/><path d="M54 10H96V26H54Z" fill="var(--k-soft)"/><path d="M8 42H32" /><path d="M14 54H26" stroke-width="4"/><circle cx="130" cy="48" r="11" fill="#fff" stroke="var(--k)" stroke-width="2.6"/><path d="M126 53 130 42 134 53M127.5 49.6H132.5" stroke="var(--k)"/></svg></header>
+      <div class="fapt"><a class="btn plin" href="https://bac-curent-continuu.vercel.app/invata">Învață</a><a class="btn" href="https://bac-curent-continuu.vercel.app/exerseaza">Exersează</a></div>
+      <ol>
+            <li><a href="https://bac-curent-continuu.vercel.app/invata/curentul-electric"><b>1</b>Curentul electric</a></li>
+            <li><a href="https://bac-curent-continuu.vercel.app/invata/legea-lui-ohm"><b>2</b>Legea lui Ohm</a></li>
+            <li><a href="https://bac-curent-continuu.vercel.app/invata/legile-lui-kirchhoff"><b>3</b>Legile lui Kirchhoff</a></li>
+            <li><a href="https://bac-curent-continuu.vercel.app/invata/gruparea-rezistoarelor-si-generatoarelor"><b>4</b>Grupări</a></li>
+            <li><a href="https://bac-curent-continuu.vercel.app/invata/aparate-si-scheme-speciale"><b>5</b>Aparate de măsură</a></li>
+            <li><a href="https://bac-curent-continuu.vercel.app/invata/energia-si-puterea"><b>6</b>Energie și putere</a></li>
+      </ol>
+    </article>
+  </div>
+
+  <section class="lat" aria-labelledby="ce">
+    <h2 id="ce">Ce vrei să faci?</h2>
+    <p class="moale">Apasă <b>A</b> pentru mecanică sau <b>C</b> pentru curent continuu.</p>
+    <div class="trei">
+        <div class="card">
+          <h3>Învață</h3>
+          <div class="rand"><span>Harta materiei</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/invata/" aria-label="Harta materiei, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/invata" aria-label="Harta materiei, aria C">C</a></div>
+          <div class="rand"><span>Fișa de formule</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/formule/" aria-label="Fișa de formule, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/formule" aria-label="Fișa de formule, aria C">C</a></div>
+          <div class="rand"><span>Graficele de la BAC</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/grafice/" aria-label="Graficele de la BAC, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/invata/grafice" aria-label="Graficele de la BAC, aria C">C</a></div>
+          <div class="rand"><span>Capcanele</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/capcane/" aria-label="Capcanele, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/capcane" aria-label="Capcanele, aria C">C</a></div>
+          <div class="rand"><span>Cum rezolvi o problemă</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/metode/" aria-label="Cum rezolvi o problemă, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/metode" aria-label="Cum rezolvi o problemă, aria C">C</a></div>
+        </div>
+        <div class="card">
+          <h3>Exersează</h3>
+          <div class="rand"><span>Subiectul I: cinci grile</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/exerseaza/subiectul-1/" aria-label="Subiectul I: cinci grile, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/exerseaza/subiectul-1" aria-label="Subiectul I: cinci grile, aria C">C</a></div>
+          <div class="rand"><span>Probleme pe barem</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/exerseaza/probleme/" aria-label="Probleme pe barem, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/exerseaza/probleme" aria-label="Probleme pe barem, aria C">C</a></div>
+          <div class="rand"><span>Cerința d)</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/exerseaza/antrenor-d/" aria-label="Cerința d), aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/exerseaza/antrenor-d" aria-label="Cerința d), aria C">C</a></div>
+          <div class="rand"><span>Provocarea zilei</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/provocare/" aria-label="Provocarea zilei, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/provocare" aria-label="Provocarea zilei, aria C">C</a></div>
+          <div class="rand"><span>Sprinturi pe timp</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/sprint/" aria-label="Sprinturi pe timp, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/sprint" aria-label="Sprinturi pe timp, aria C">C</a></div>
+        </div>
+        <div class="card">
+          <h3>Pentru examen</h3>
+          <div class="rand"><span>Simulare</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/simulare/" aria-label="Simulare, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/simulare" aria-label="Simulare, aria C">C</a></div>
+          <div class="rand"><span>Lucrări oficiale</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/arhiva/" aria-label="Lucrări oficiale, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/arhiva" aria-label="Lucrări oficiale, aria C">C</a></div>
+          <div class="rand"><span>BAC în cifre</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/bac-in-cifre/" aria-label="BAC în cifre, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/bac-in-cifre" aria-label="BAC în cifre, aria C">C</a></div>
+          <div class="rand"><span>Planul de pregătire</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/plan/" aria-label="Planul de pregătire, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/plan" aria-label="Planul de pregătire, aria C">C</a></div>
+          <div class="rand"><span>Progresul tău</span><a class="btn bland a" href="https://calinnedelcu.github.io/bac-mecanica/progres/" aria-label="Progresul tău, aria A">A</a><a class="btn bland c" href="https://bac-curent-continuu.vercel.app/progres" aria-label="Progresul tău, aria C">C</a></div>
+        </div>
+    </div>
+  </section>
+
+  <section class="lat" aria-labelledby="lucrare">
+    <div class="card nota">
+      <div>
+        <h2 id="lucrare">Ce notă ți-ar ieși?</h2>
+        <p class="moale" style="margin-top:8px">Aria A și aria C fac împreună o lucrare întreagă: câte 45 de puncte fiecare, plus 10 din oficiu. Fă câte o <a href="https://calinnedelcu.github.io/bac-mecanica/simulare/">simulare la A</a> și <a href="https://bac-curent-continuu.vercel.app/simulare">una la C</a>, apoi scrie punctele.</p>
+        <div class="campuri">
+          <label class="a">Puncte la aria A<input id="pa" type="number" inputmode="numeric" min="0" max="45" step="1" aria-describedby="calcul"></label>
+          <label class="c">Puncte la aria C<input id="pc" type="number" inputmode="numeric" min="0" max="45" step="1" aria-describedby="calcul"></label>
+        </div>
+        <p class="mic" id="din-sim" style="margin-top:10px"></p>
+      </div>
+      <div class="rezultat">
+        <span class="moale">Nota la fizică</span>
+        <strong id="nota" aria-live="polite">–</strong>
+        <div class="bara" aria-hidden="true"><i style="width:10%;background:var(--text)"></i><i id="ba" style="background:var(--a)"></i><i id="bc" style="background:var(--c)"></i></div>
+        <p class="mic" id="calcul"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lat" aria-labelledby="comun">
+    <h2 id="comun">Ce înveți o dată și folosești la amândouă</h2>
+    <p class="moale">Aceleași idei, cu alte litere.</p>
+    <div class="card leg-card">
+    <table class="leg" style="margin:0">
+      <thead><tr><th scope="col" style="color:var(--text)">Ideea</th><th scope="col" class="a">Aria A</th><th scope="col" class="c">Aria C</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Puterea: energia pe unitatea de timp</th><td class="a" data-arie="Aria A"><i>P = L/Δt</i>, iar la viteză constantă <i>P = F·v</i>, cu forța pe direcția mișcării</td><td class="c" data-arie="Aria C"><i>P = W/Δt = U·I</i></td></tr>
+        <tr><th scope="row">Randamentul: util supra consumat</th><td class="a" data-arie="Aria A">lucrul mecanic util supra cel consumat, de exemplu la ridicarea pe un plan înclinat</td><td class="c" data-arie="Aria C">puterea din circuitul exterior supra puterea sursei: <i>η = R/(R + r)</i></td></tr>
+        <tr><th scope="row">Panta graficului</th><td class="a" data-arie="Aria A">pe graficul <i>v(t)</i>, panta este accelerația</td><td class="c" data-arie="Aria C">pe graficul <i>U(I)</i> al sursei, panta este <i>−r</i></td></tr>
+        <tr><th scope="row">Aria de sub grafic</th><td class="a" data-arie="Aria A">sub <i>v(t)</i>, cu viteza pozitivă, este distanța parcursă</td><td class="c" data-arie="Aria C">sub <i>I(t)</i> este sarcina electrică <i>q</i></td></tr>
+        <tr><th scope="row">Joule-ul</th><td class="a" data-arie="Aria A">1 J = 1 N·m</td><td class="c" data-arie="Aria C">1 J = 1 V·A·s</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+</main>
+<footer class="jos">
+  <div class="lat mic">
+    <nav aria-label="Despre"><a href="https://calinnedelcu.github.io/bac-mecanica/despre-examen/">Despre examen</a><a href="https://calinnedelcu.github.io/bac-mecanica/confidentialitate/">Confidențialitate, aria A</a><a href="https://bac-curent-continuu.vercel.app/confidentialitate">Confidențialitate, aria C</a><a href="https://www.edupedu.ro/oficial-calendar-bacalaureat-2027-examenul-incepe-12-aprilie-cu-proba-de-limba-romana-oral-probele-scrise-au-loc-intre-14-si-18-iunie-reguli-noi-la-corectarea-lucrarilor/">Calendarul BAC 2027</a></nav>
+    <p>Proiect personal, gratuit, fără legătură cu Ministerul Educației. Portalul nu salvează nimic despre tine: doar citește, în browserul tău, unde ai rămas la aria A. Când cauți, ia lista de pagini de pe cele două site-uri; ce scrii în căutare rămâne la tine.</p>
+  </div>
+</footer>
+</body>
+</html>
