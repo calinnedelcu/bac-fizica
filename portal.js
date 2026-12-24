@@ -159,7 +159,7 @@ let promis;
 const client = () =>
   (promis ??= new Promise((da, nu) => {
     const s = document.createElement("script");
-    s.src = "vendor/supabase.js?v=7";
+    s.src = "vendor/supabase.js?v=8";
     s.onload = () => da(window.supabase.createClient(window.CONT.url, window.CONT.cheie, { auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: true, storageKey: SESIUNE } }));
     s.onerror = () => {
       promis = undefined;
