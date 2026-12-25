@@ -1,14 +1,15 @@
 // Meniul cu cele două arii: zilele până la probă, seria comună, contul și semnele de carte.
-// Aria A stă pe aceeași adresă, deci progresul ei se citește direct din browser. Aria C stă pe altă adresă:
-// ce ai lucrat acolo se vede doar prin contul comun.
+// Toate stau pe aceeași adresă, deci progresul de la amândouă ariile se citește direct din browser, iar sesiunea contului
+// e una singură. Vechea adresă a Ariei C (Vercel) merge în continuare, cu sesiunea ei.
 
 const PROBA = "2027-06-17"; // calendarul din OMEC 5.211/2026
-const SESIUNE = "aria-a:cont"; // aceeași cheie ca în Aria A: intri o dată, ești intrat în amândouă
+const SESIUNE = "aria-a:cont"; // aceeași cheie ca în Aria A și Aria C: intri o dată, ești intrat peste tot
 const PROGRES_A = "aria-a:progres:v1";
+const PROGRES_C = "aria-c:progres:v1";
 const COPIE = "bac-fizica:cont"; // ultimele date din cont, ca seria să apară imediat
 const FILIERA = "aria-a:filiera";
 const PANOU = "bac-fizica:panou"; // panoul era deschis când ai plecat spre Google: se redeschide la întoarcere
-const ARIA_C = "https://bac-curent-continuu.vercel.app";
+const ARIA_C_VECHE = "https://bac-curent-continuu.vercel.app";
 
 // Pașii din fiecare arie, după src/lib/nav.ts din cele două proiecte. „!” = nu se cere la tehnologic.
 const FINAL = " la-bac capcane verifica";
@@ -95,9 +96,9 @@ function deseneaza() {
   const ramase = Math.round((Date.parse(PROBA) - Date.parse(azi)) / 864e5);
   $("zile").textContent = ramase > 1 ? `${ramase} ${zile(ramase)} până la proba de fizică` : ramase === 1 ? "Proba e mâine. Succes!" : ramase === 0 ? "Proba e azi. Succes!" : "";
 
-  const local = citeste(PROGRES_A), a = obiect(cont.a), c = obiect(cont.c);
+  const local = citeste(PROGRES_A), localC = citeste(PROGRES_C), a = obiect(cont.a), c = obiect(cont.c);
   const zileA = new Set([...Object.keys(obiect(local.daily)), ...Object.keys(obiect(a.daily))]);
-  const zileC = new Set(Object.keys(obiect(c.daily)));
+  const zileC = new Set([...Object.keys(obiect(localC.daily)), ...Object.keys(obiect(c.daily))]);
   const s = serie([...zileA, ...zileC], azi);
 
   // sus, în dreapta
@@ -117,7 +118,7 @@ function deseneaza() {
   $("salut").hidden = !nume;
   $("mare").textContent = s.acum;
   $("unitate").textContent = `${zile(s.acum)} la rând`;
-  $("record").textContent = s.record > 0 ? `Recordul tău: ${s.record} ${zile(s.record)}` : `Fă provocarea zilei la ${intrat ? "oricare arie" : "mecanică"} și becul se aprinde.`;
+  $("record").textContent = s.record > 0 ? `Recordul tău: ${s.record} ${zile(s.record)}` : "Fă provocarea zilei la oricare arie și becul se aprinde.";
   const luni = plus(azi, -((new Date(Date.parse(azi)).getUTCDay() + 6) % 7));
   let rezerva = false;
   $("sapt").replaceChildren(
@@ -133,13 +134,9 @@ function deseneaza() {
   $("rezerva").hidden = !(rezerva && s.acum > 0);
   $("azi-a").classList.toggle("gata", zileA.has(azi));
   $("azi-c").classList.toggle("gata", zileC.has(azi));
-  $("azi-c").hidden = !window.CONT; // fără conturi, zilele de la Aria C nu se pot vedea aici
   $("intrare").hidden = !window.CONT || intrat;
   $("setari").hidden = !intrat;
   $("adresa").textContent = cont.email ? `Ești intrat cu ${cont.email}` : "";
-  // Aria C e pe altă adresă: „?intra” te trece acolo tot în cont.
-  $("azi-c").href = ARIA_C + "/provocare" + (intrat ? "?intra" : "");
-  document.querySelector(".carte.c").href = ARIA_C + (intrat ? "/azi?intra" : "/");
   $("mesaj").textContent = mesaj;
   $("mesaj").hidden = !mesaj;
 
@@ -150,7 +147,7 @@ function deseneaza() {
   } catch {}
   document.querySelector(`#filiera [value=${tehnologic ? "tehnologic" : "real"}]`).checked = true;
   semn("a", "Aria A: Mecanica", numara(PASI_A, uneste(local.steps, a.steps), tehnologic));
-  semn("c", "Aria C: Curentul continuu", numara(PASI_C, c.steps));
+  semn("c", "Aria C: Curentul continuu", numara(PASI_C, uneste(localC.steps, c.steps)));
 }
 
 function semn(k, titlu, { facuti, total }) {
@@ -167,7 +164,7 @@ let promis;
 const client = () =>
   (promis ??= new Promise((da, nu) => {
     const s = document.createElement("script");
-    s.src = "vendor/supabase.js?v=10";
+    s.src = "vendor/supabase.js?v=11";
     s.onload = () => da(window.supabase.createClient(window.CONT.url, window.CONT.cheie, { auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: true, storageKey: SESIUNE } }));
     s.onerror = () => {
       promis = undefined;
@@ -262,13 +259,11 @@ async function intraCuGoogle(cuPanou) {
 }
 $("google").onclick = () => intraCuGoogle("panou");
 
-// Ieșirea trece prin cele două arii: fiecare își salvează întâi progresul din browser în cont, apoi te întorci aici.
+// Ieșirea trece prin Aria C, Aria A și vechea adresă a Ariei C: fiecare își salvează întâi progresul din browser în cont,
+// apoi te întorci aici.
 $("iesire").onclick = () => {
-  try {
-    sessionStorage.setItem("aria-a:iesi", "1");
-  } catch {}
   uita();
-  location.href = "/bac-mecanica/cont/";
+  location.href = "/bac-curent-continuu/cont/?iesi";
 };
 
 /* ---------- setările ---------- */
@@ -314,9 +309,9 @@ $("da-sterge").onclick = async () => {
     const sb = await client();
     const { error } = await sb.rpc("delete_my_account");
     if (error) throw error;
-    for (const k of [PROGRES_A, SESIUNE, COPIE, "aria-a:zile-sora"]) localStorage.removeItem(k);
-    // Aria C își golește singură browserul: e pe altă adresă.
-    location.href = ARIA_C + "/cont?iesi=sters";
+    for (const k of [PROGRES_A, PROGRES_C, SESIUNE, COPIE, "aria-a:zile-sora", "aria-c:zile-sora"]) localStorage.removeItem(k);
+    // Vechea adresă a Ariei C își golește singură browserul.
+    location.href = ARIA_C_VECHE + "/cont?iesi=sters";
   } catch {
     $("da-sterge").disabled = false;
     mesaj = "Nu am putut șterge contul. Verifică internetul și mai încearcă o dată.";
@@ -337,7 +332,7 @@ panou.onclick = (e) => {
 
 /* ---------- instalarea ca aplicație ---------- */
 // Butonul apare doar când browserul chiar poate instala (Chrome, Edge) și dispare după aceea. Aplicația cuprinde meniul
-// și Aria A (aceeași adresă); Aria C se deschide tot în ea, cu bara de adresă a browserului sus.
+// și amândouă ariile: stau pe aceeași adresă.
 let invitatie = null;
 addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
@@ -353,7 +348,7 @@ $("instaleaza").onclick = async () => {
 
 deseneaza();
 // Din Aria A și Aria C, cercul cu inițiala vine cu „?cont”: panoul se deschide la setări. „?intra”: ești în cont la
-// Aria C; dacă aici nu ești încă, intri singur, cu același Google.
+// Aria C, pe vechea ei adresă; dacă aici nu ești încă, intri singur, cu același Google.
 {
   const u = new URL(location.href), vreaCont = u.searchParams.has("cont"), vreaSaIntre = u.searchParams.has("intra");
   let redeschide = null; // „panou” sau „setari”
