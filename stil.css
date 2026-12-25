@@ -167,3 +167,9 @@ legend{margin-bottom:6px}
 .semn span{width:48px}
 @keyframes semn{from{transform:translateY(-90px)}}
 @media(max-width:900px){#panou{inset:74px 20px auto auto}main{padding-bottom:96px}}
+/* Instalarea ca aplicație: apare doar când browserul o poate face. */
+#instaleaza{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:20px;padding:0 18px 0 14px;border:1px solid rgba(90,66,28,.4);border-radius:999px;background:rgba(255,252,244,.75);font-weight:600}
+#instaleaza:hover{background:#fffcf4;border-color:rgba(90,66,28,.6)}
+#instaleaza:focus-visible{outline-offset:3px}
+#instaleaza svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:900px){#instaleaza{margin-top:12px}}

@@ -1,0 +1,17 @@
+{
+  "id": "/bac-fizica/",
+  "name": "BAC Fizică",
+  "short_name": "BAC Fizică",
+  "description": "Pregătire pentru proba de fizică de la BAC: aria A (Mecanica) și aria C (Curentul continuu).",
+  "lang": "ro",
+  "start_url": "/bac-fizica/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#efe8da",
+  "theme_color": "#efe8da",
+  "icons": [
+    { "src": "pwa/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "pwa/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "pwa/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

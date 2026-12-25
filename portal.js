@@ -167,7 +167,7 @@ let promis;
 const client = () =>
   (promis ??= new Promise((da, nu) => {
     const s = document.createElement("script");
-    s.src = "vendor/supabase.js?v=9";
+    s.src = "vendor/supabase.js?v=10";
     s.onload = () => da(window.supabase.createClient(window.CONT.url, window.CONT.cheie, { auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: true, storageKey: SESIUNE } }));
     s.onerror = () => {
       promis = undefined;
@@ -333,6 +333,22 @@ function deschide() {
 $("sus").onclick = deschide;
 panou.onclick = (e) => {
   if (e.target === panou || e.target.closest(".inchide")) panou.close();
+};
+
+/* ---------- instalarea ca aplicație ---------- */
+// Butonul apare doar când browserul chiar poate instala (Chrome, Edge) și dispare după aceea. Aplicația cuprinde meniul
+// și Aria A (aceeași adresă); Aria C se deschide tot în ea, cu bara de adresă a browserului sus.
+let invitatie = null;
+addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  invitatie = e;
+  $("instaleaza").hidden = false;
+});
+addEventListener("appinstalled", () => ($("instaleaza").hidden = true));
+$("instaleaza").onclick = async () => {
+  $("instaleaza").hidden = true; // invitația merge o singură dată; dacă renunți, Chrome trimite alta mai târziu
+  await invitatie?.prompt();
+  invitatie = null;
 };
 
 deseneaza();

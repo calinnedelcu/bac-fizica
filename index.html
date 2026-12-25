@@ -7,11 +7,14 @@
 <meta name="description" content="Pregătire pentru proba de fizică de la BAC: aria A (Mecanica) și aria C (Curentul continuu).">
 <meta name="theme-color" content="#efe8da">
 <link rel="canonical" href="https://calinnedelcu.github.io/bac-fizica/">
-<link rel="icon" href="icon.svg?v=9" type="image/svg+xml">
+<link rel="icon" href="icon.svg?v=10" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="pwa/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="BAC Fizică">
 <link rel="preload" href="fonturi/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stil.css?v=9">
-<script src="config.js?v=9" defer></script>
-<script src="portal.js?v=9" defer></script>
+<link rel="stylesheet" href="stil.css?v=10">
+<script src="config.js?v=10" defer></script>
+<script src="portal.js?v=10" defer></script>
 </head>
 <body>
 <svg width="0" height="0" class="ascuns" aria-hidden="true"><defs>
@@ -29,12 +32,13 @@
 <filter id="blur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="8"/></filter>
 <filter id="blur3" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="5"/></filter>
 </defs></svg>
-<header><p class="marca"><img src="icon.svg?v=9" width="38" height="38" alt="">BAC Fizică</p>
+<header><p class="marca"><img src="icon.svg?v=10" width="38" height="38" alt="">BAC Fizică</p>
 <button id="sus" type="button" hidden><svg class="bec " viewBox="0 0 24 30" aria-hidden="true"><path class="sticla" d="M12 1.500a9 9 0 0 1 9 9c0 3.400-1.900 5.300-3.400 7.200-.8 1-1.200 1.900-1.300 3.300H7.700c-.1-1.400-.5-2.300-1.300-3.300C4.900 15.800 3 13.900 3 10.500a9 9 0 0 1 9-9Z"/><path class="fir" d="M9.800 20.500 9 12.500l1.500 1.700L12 12.300l1.500 1.900L15 12.500l-.8 8"/><path class="soclu" d="M8 22.700h8M8.300 25.200h7.400M10.300 27.700h3.400"/></svg><b id="nr">0</b><span id="eu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.600"/><path d="M5 20c.7-3.700 3.500-5.500 7-5.500s6.300 1.800 7 5.500"/></svg><span id="litera"></span></span></button></header>
 <main>
   <div class="salut">
     <h1>Ce înveți azi?</h1>
     <p id="zile"></p>
+    <button type="button" id="instaleaza" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 20h14"/></svg>Instalează aplicația</button>
   </div>
   <div class="raft">
     <a class="carte a" href="https://calinnedelcu.github.io/bac-mecanica/" aria-label="Aria A: Mecanica">
